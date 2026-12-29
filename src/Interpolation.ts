@@ -6,6 +6,15 @@ export type InterpolationFunction = (v: number[], k: number) => number
 /**
  *
  */
+/**
+ * @requires Number.isFinite(p0)
+ * @requires Number.isFinite(p1 - p0)
+ * @ensures t !== 0 || result === p0
+ */
+function linearInterpolation(p0: number, p1: number, t: number): number {
+	return (p1 - p0) * t + p0
+}
+
 const Interpolation = {
 	Linear: function (v: number[], k: number): number {
 		const m = v.length - 1
@@ -63,9 +72,7 @@ const Interpolation = {
 	},
 
 	Utils: {
-		Linear: function (p0: number, p1: number, t: number): number {
-			return (p1 - p0) * t + p0
-		},
+		Linear: linearInterpolation,
 		Bernstein: function (n: number, i: number): number {
 			const fc = Interpolation.Utils.Factorial
 

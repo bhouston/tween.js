@@ -63,11 +63,13 @@ export class TimeScaler {
 	 * Past output is not rewritten; the next `update()` advances from the
 	 * last scaled time using the new scale.
 	 */
+	/** @ensures Object.is(this._scale, scale) */
 	set scale(scale: number) {
 		this._scale = scale
 	}
 
 	/** Returns the current scale factor. */
+	/** @ensures Object.is(result, this._scale) */
 	get scale(): number {
 		return this._scale
 	}
@@ -87,6 +89,7 @@ export class TimeScaler {
 	 * Returns the last scaled time (the value the previous `update()`
 	 * returned, or the time passed to `start()`, or `0` before either call).
 	 */
+	/** @ensures Object.is(result, this._scaledTime) */
 	getTime(): number {
 		return this._scaledTime
 	}

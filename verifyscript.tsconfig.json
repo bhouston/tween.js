@@ -1,4 +1,17 @@
 {
-  "compilerOptions": {"target": "ES2022", "strict": true, "noEmit": true},
-  "files": ["src/Curve.ts"]
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "noEmit": true,
+    "moduleResolution": "bundler",
+    "module": "ESNext",
+    "allowJs": true,
+    "checkJs": true
+  },
+  "files": [
+    "src/Curve.ts",
+    "src/TimeScaler.ts",
+    "src/Easing.ts",
+    "src/Interpolation.ts"
+  ]
 }
