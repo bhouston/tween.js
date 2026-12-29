@@ -57,3 +57,4 @@ library. User-facing docs live in `examples/` and `README.md`.
   Removes `autoStart` and `autoStartOnUpdate` from `Tween` and `Timeline`, and
   removes `preserve` and auto-removal from `Group.update(time?)`, so `update()`
   only advances time and never implicitly starts or removes animations. ✅
+- **11 — VerifyScript study** [Scalar Bézier contracts](dev-docs/11-verifyscript.md) on the study fork.

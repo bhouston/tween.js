@@ -271,11 +271,30 @@ export class LineCurve<T extends Point = Point> extends Curve<T> {
 	}
 }
 
+/**
+ * VerifyScript contract.
+ * @requires 0 <= t && t <= 1
+ * @requires Number.isFinite(p0)
+ * @requires Number.isFinite(p1)
+ * @requires Number.isFinite(p2)
+ * @ensures t !== 0 || result === p0
+ * @ensures t !== 1 || result === p2
+ */
 function quadraticBezier(p0: number, p1: number, p2: number, t: number): number {
 	const oneMinusT = 1 - t
 	return oneMinusT * oneMinusT * p0 + 2 * oneMinusT * t * p1 + t * t * p2
 }
 
+/**
+ * VerifyScript contract.
+ * @requires 0 <= t && t <= 1
+ * @requires Number.isFinite(p0)
+ * @requires Number.isFinite(p1)
+ * @requires Number.isFinite(p2)
+ * @requires Number.isFinite(p3)
+ * @ensures t !== 0 || result === p0
+ * @ensures t !== 1 || result === p3
+ */
 function cubicBezier(p0: number, p1: number, p2: number, p3: number, t: number): number {
 	const oneMinusT = 1 - t
 	const a = oneMinusT * oneMinusT * oneMinusT * p0
