@@ -32,6 +32,8 @@
 	],
 	"dependencies": {},
 	"scripts": {
+		"vsc": "vsc",
+		"verify": "vsc",
 		"dev": "(npm run tsc-watch -- --preserveWatchOutput & p1=$!; npm run rollup-build -- --watch & p2=$!; wait $p1 $p2)",
 		"build": "rimraf dist .tmp && node scripts/write-version.js && npm run tsc && npm run rollup-build",
 		"rollup-build": "rollup -c ./rollup.config.js",
@@ -61,6 +63,7 @@
 		"rollup": "3.20.7",
 		"rollup-plugin-dts": "5.3.0",
 		"tslib": "^1.10.0",
-		"typescript": "5.0.4"
+		"typescript": "5.0.4",
+		"verifyscript": "0.0.24"
 	}
 }
