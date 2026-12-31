@@ -399,6 +399,13 @@ export class CubicBezierCurve<T extends Point = Point> extends Curve<T> {
 
 export type CatmullRomCurveType = 'centripetal' | 'chordal' | 'catmullrom'
 
+/**
+ * VerifyScript contract.
+ * @requires 0 <= t && t <= 1
+ * @requires 0 <= tension && tension <= 1
+ * @requires Math.abs(p0) <= 1e100 && Math.abs(p1) <= 1e100 && Math.abs(p2) <= 1e100 && Math.abs(p3) <= 1e100
+ * @ensures t !== 0 || result === p1
+ */
 function catmullRomInterpolate(p0: number, p1: number, p2: number, p3: number, t: number, tension: number): number {
 	const v0 = (p2 - p0) * tension
 	const v1 = (p3 - p1) * tension
@@ -407,6 +414,13 @@ function catmullRomInterpolate(p0: number, p1: number, p2: number, p3: number, t
 	return (2 * p1 - 2 * p2 + v0 + v1) * t3 + (-3 * p1 + 3 * p2 - 2 * v0 - v1) * t2 + v0 * t + p1
 }
 
+/**
+ * VerifyScript contract.
+ * @requires 0 <= t && t <= 1
+ * @requires Math.abs(p0) <= 1e100 && Math.abs(p1) <= 1e100 && Math.abs(p2) <= 1e100 && Math.abs(p3) <= 1e100
+ * @requires 1e-4 <= dt0 && dt0 <= 1e100 && 1e-4 <= dt1 && dt1 <= 1e100 && 1e-4 <= dt2 && dt2 <= 1e100
+ * @ensures t !== 0 || result === p1
+ */
 function nonUniformCatmullRomInterpolate(
 	p0: number,
 	p1: number,

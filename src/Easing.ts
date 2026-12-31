@@ -172,6 +172,11 @@ function quinticInOut(amount: number): number {
 	return 0.5 * (amount * amount * amount * amount * amount + 2)
 }
 
+/**
+ * @requires 0 <= amount && amount <= 1
+ * @ensures result >= 0
+ * @ensures amount !== 1 || result === 1
+ */
 function sinusoidalIn(amount: number): number {
 	return 1 - Math.sin(((1.0 - amount) * Math.PI) / 2)
 }
